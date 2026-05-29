@@ -1,0 +1,66 @@
+{
+	"uuid": "f19bf15a-97a5-44ad-8d92-fce13fd0e7a4",
+	"historyId": "34d7d3520e31539a9eb4578c28b7b028",
+	"fullName": "com.qa.ecommerce.opencart.tests.ProductInfoTest.productPriceDataTest",
+	"labels": [
+		{
+			"name": "package",
+			"value": "com.qa.ecommerce.opencart.tests.ProductInfoTest"
+		},
+		{
+			"name": "testClass",
+			"value": "com.qa.ecommerce.opencart.tests.ProductInfoTest"
+		},
+		{
+			"name": "testMethod",
+			"value": "productPriceDataTest"
+		},
+		{
+			"name": "parentSuite",
+			"value": "Openkart Regression Suite"
+		},
+		{
+			"name": "suite",
+			"value": "ProductInfoTest"
+		},
+		{
+			"name": "subSuite",
+			"value": "com.qa.ecommerce.opencart.tests.ProductInfoTest"
+		},
+		{
+			"name": "host",
+			"value": "SGSLP136"
+		},
+		{
+			"name": "thread",
+			"value": "28904@SGSLP136.TestNG-tests-4(45)"
+		},
+		{
+			"name": "framework",
+			"value": "testng"
+		},
+		{
+			"name": "language",
+			"value": "java"
+		}
+	],
+	"links": [],
+	"name": "productPriceDataTest",
+	"status": "passed",
+	"statusDetails": {
+		"known": false,
+		"muted": false,
+		"flaky": false
+	},
+	"stage": "finished",
+	"steps": [],
+	"attachments": [],
+	"parameters": [
+		{
+			"name": "browser",
+			"value": "firefox"
+		}
+	],
+	"start": 1766919225145,
+	"stop": 1766919229253
+}

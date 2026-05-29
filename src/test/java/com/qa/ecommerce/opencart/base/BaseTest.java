@@ -1,0 +1,58 @@
+package com.qa.ecommerce.opencart.base;
+
+import java.util.Properties;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
+
+import com.aventstack.chaintest.plugins.ChainTestListener;
+import com.qa.ecommerce.opencart.factory.DriverFactory;
+import com.qa.ecommerce.opencart.pages.AccountsPage;
+import com.qa.ecommerce.opencart.pages.LoginPage;
+import com.qa.ecommerce.opencart.pages.ProductInfoPage;
+import com.qa.ecommerce.opencart.pages.RegistrationPage;
+import com.qa.ecommerce.opencart.pages.SearchResultsPage;
+
+@Listeners(ChainTestListener.class)
+public class BaseTest {
+
+	WebDriver driver;
+	protected Properties prop;
+	protected DriverFactory df;
+	protected LoginPage loginpage;
+	protected AccountsPage accpage;
+	protected SearchResultsPage searchresultpage;
+	protected ProductInfoPage productinfopage;
+	protected RegistrationPage regpage;
+
+	@Parameters("browser")
+	@BeforeTest
+	public void setUp(@Optional("edge") String browserName) {
+		df = new DriverFactory();
+		prop = df.initProp();
+		if (browserName != null) {
+			prop.setProperty("browser", browserName);
+		}
+		driver = df.initDriver(prop);
+		loginpage = new LoginPage(driver);
+	}
+
+	@AfterMethod
+	public void attachedScreenshot(ITestResult result) {
+		if (!result.isSuccess()) {
+			ChainTestListener.embed(DriverFactory.getScreenshot(), "image/png");
+		}
+	}
+
+	@AfterTest
+	public void tearDown() {
+		driver.quit();
+	}
+
+}
